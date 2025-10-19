@@ -19,7 +19,7 @@ Inputs can be annotated with:
 Types can also be placed and nested in various structures, such as:
 
 - :func:`dataclasses.dataclass`.
-- ``attrs``, ``pydantic``, and ``flax.linen`` models.
+- ``attrs``, ``pydantic``, ``ml_collections``, ``msgspec``, and ``flax.linen`` models.
 - :py:class:`typing.NamedTuple`.
 - :py:class:`typing.TypedDict`, including with flags like ``total=`` and associated annotations like :py:data:`typing.Required`, :py:data:`typing.NotRequired`, and :py:data:`typing.ReadOnly`.
 
@@ -35,16 +35,12 @@ There are some limitations. We currently do not fully support:
   provided. For types like ``list[Dataclass]``, we require a default value to
   infer length from. The length of the corresponding field cannot be changed
   from the CLI interface.
-- **Nesting variable-length sequences in other sequences.** ``tuple[int, ...]`` and
-  ``tuple[tuple[int, int, int], ...]`` are supported, as the variable-length
-  sequence is the outermost type. However, ``tuple[tuple[int, ...], ...]`` is
-  ambiguous to parse and not supported.
 - **Type parameters in class and static methods.** For example:
 
   .. code-block:: python
 
       class MyClass[T: int | str]:
-        @static_method
+        @staticmethod
         def method1(arg: T) -> T:
           return arg
 

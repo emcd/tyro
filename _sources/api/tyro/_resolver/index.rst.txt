@@ -14,10 +14,6 @@
 Module Contents
 ---------------
 
-.. py:data:: TypeAliasTypeAlternate
-
-   
-
 .. py:data:: UnionType
 
    Same as types.UnionType, but points to typing.Union for older versions of
@@ -126,7 +122,7 @@ Module Contents
       Context manager for resolving type parameters.
 
 
-   .. py:method:: concretize_type_params(typ: TypeOrCallable, seen: set[Any] | None = None) -> TypeOrCallable
+   .. py:method:: resolve_params_and_aliases(typ: TypeOrCallable, seen: set[Any] | None = None, ignore_confstruct: bool = False) -> TypeOrCallable
       :staticmethod:
 
       Apply type parameter assignments based on the current context.
